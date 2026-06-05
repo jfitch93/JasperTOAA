@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasper Fitch</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f5f5f0;
+      --cream: #ede8df;
+      --accent: #c8f135;
+      --gray: #888;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      mix-blend-mode: difference;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 3rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 3rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gray);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      gap: 2rem;
+    }
+
+    .hero-desc {
+      max-width: 380px;
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-location {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .hero-location span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-location strong {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      padding: 0.9rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .marquee-track span.dot {
+      opacity: 0.4;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 8rem 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4rem;
+      gap: 2rem;
+    }
+
+    .section-num {
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      max-width: 320px;
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-weight: 300;
+      padding-top: 1rem;
+      flex-shrink: 0;
+    }
+
+    .services-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .service-item:hover .service-name { color: var(--accent); }
+
+    .service-num {
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+    }
+
+    .service-name {
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+
+    .service-tag {
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* WHO */
+    .who {
+      padding: 8rem 3rem;
+      background: #0f0f0f;
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    .who-card {
+      background: #0f0f0f;
+      padding: 2.5rem;
+      transition: background 0.2s;
+    }
+
+    .who-card:hover { background: #161616; }
+
+    .who-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .who-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-left h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .about-left h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .about-left p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .about-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .stat {
+      background: var(--black);
+      padding: 2rem;
+    }
+
+    .stat .n {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat .l {
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 8rem 3rem;
+      background: var(--white);
+      color: var(--black);
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact p {
+      color: #666;
+      font-size: 1rem;
+      font-weight: 300;
+      margin-bottom: 3rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      padding: 1.1rem 3rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-btn:hover { opacity: 0.8; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span {
+      font-size: 0.8rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .hero { padding: 0 1.5rem 2rem; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-location { text-align: left; }
+      .services, .who, .about, .contact { padding: 5rem 1.5rem; }
+      .section-header { flex-direction: column; }
+      .section-desc { max-width: 100%; }
+      .who-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-right { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Jasper Fitch</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Technical Operations & AI Automation</p>
+      <h1>Systems<br/>that <span class="highlight">work</span><br/>for you.</h1>
+      <div class="hero-bottom">
+        <p class="hero-desc">I help sports organizations and small businesses in Atlantic Canada replace manual, repetitive work with clean automations.</p>
+        <div class="hero-location">
+          <span>Based in</span>
+          <strong>Nova Scotia, CA</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Workflow Automation</span><span class="dot">·</span>
+      <span>AI Integration</span><span class="dot">·</span>
+      <span>Sports Org Ops</span><span class="dot">·</span>
+      <span>Systems Mapping</span><span class="dot">·</span>
+      <span>Tool Setup</span><span class="dot">·</span>
+      <span>Atlantic Canada</span><span class="dot">·</span>
+      <span>Workflow Automation</span><span class="dot">·</span>
+      <span>AI Integration</span><span class="dot">·</span>
+      <span>Sports Org Ops</span><span class="dot">·</span>
+      <span>Systems Mapping</span><span class="dot">·</span>
+      <span>Tool Setup</span><span class="dot">·</span>
+      <span>Atlantic Canada</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div>
+        <p class="section-num">01 — Services</p>
+        <h2 class="section-title">What I<br/>Build</h2>
+      </div>
+      <p class="section-desc">Done-for-you systems. I build and connect everything — you get a working result, not a tutorial.</p>
+    </div>
+    <div class="services-list">
+      <div class="service-item">
+        <span class="service-num">01</span>
+        <span class="service-name">Workflow Automation</span>
+        <span class="service-tag">Registration · Scheduling · Follow-up</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">02</span>
+        <span class="service-name">AI Integration</span>
+        <span class="service-tag">Email · Reporting · Admin</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">03</span>
+        <span class="service-name">Systems Mapping</span>
+        <span class="service-tag">Tools · Data · Workflows</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">04</span>
+        <span class="service-name">Tool & App Setup</span>
+        <span class="service-tag">Notion · Front · Google Workspace</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">05</span>
+        <span class="service-name">Sports Org Operations</span>
+        <span class="service-tag">Leagues · Tournaments · Associations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="who" id="clients">
+    <div class="section-header">
+      <div>
+        <p class="section-num">02 — Who I Help</p>
+        <h2 class="section-title">Built for<br/>Atlantic Canada</h2>
+      </div>
+      <p class="section-desc">Small teams doing serious operational work — where every hour of manual admin is an hour not spent on the mission.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <h3>Recreational Hockey Leagues</h3>
+        <p>Registration, scheduling, gamesheets, team communications — all of it automated and connected.</p>
+      </div>
+      <div class="who-card">
+        <h3>Sports Organizations</h3>
+        <p>Tournaments, associations, and clubs still running on spreadsheets and email chains.</p>
+      </div>
+      <div class="who-card">
+        <h3>Small Local Businesses</h3>
+        <p>Any business where the owner is doing things by hand that a system could handle.</p>
+      </div>
+      <div class="who-card">
+        <h3>Lean Teams</h3>
+        <p>Teams of 2–10 where everyone wears multiple hats and operational drag compounds fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-left">
+      <h2>Learning by<br/><em>building.</em></h2>
+      <p>I'm Jasper — 20 years old, from Nova Scotia, currently working in technical operations for a sports and travel holding company in Vancouver.</p>
+      <p>My background is in hockey operations and sports organizations. I started this because I kept seeing the same problem: teams doing manually what a well-built system could handle automatically.</p>
+      <p>I build the thing, connect it to what you already use, and make sure it works.</p>
+    </div>
+    <div class="about-right">
+      <div class="stat">
+        <div class="n">ATL</div>
+        <div class="l">Atlantic Canada focus</div>
+      </div>
+      <div class="stat">
+        <div class="n">🏒</div>
+        <div class="l">Sports ops background</div>
+      </div>
+      <div class="stat">
+        <div class="n">0→1</div>
+        <div class="l">Build it, don't just advise</div>
+      </div>
+      <div class="stat">
+        <div class="n">AI</div>
+        <div class="l">Native AI workflows</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Let's<br/>talk.</h2>
+    <p>If you're spending too many hours on something that should run itself — reach out. No forms, no pitch.</p>
+    <a href="mailto:fitchjasper2005@gmail.com" class="contact-btn">fitchjasper2005@gmail.com</a>
+  </section>
+
+  <footer>
+    <span>Jasper Fitch · Nova Scotia, Canada</span>
+    <span>Technical Operations & AI Automation</span>
+  </footer>
+
+</body>
+</html>
